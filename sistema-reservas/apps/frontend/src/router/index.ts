@@ -25,6 +25,18 @@ const router = createRouter({
       component: () => import('../pages/AdminDashboardPage.vue'),
       meta: { requiresAuth: true, roles: ['ADMIN', 'STAFF'] as UserRole[] },
     },
+    {
+      path: '/admin/clients',
+      name: 'admin-clients',
+      component: () => import('../pages/ClientsPage.vue'),
+      meta: { requiresAuth: true, roles: ['ADMIN', 'STAFF'] as UserRole[] },
+    },
+    {
+      path: '/admin/services',
+      name: 'admin-services',
+      component: () => import('../pages/StaffServicesPage.vue'),
+      meta: { requiresAuth: true, roles: ['ADMIN', 'STAFF'] as UserRole[] },
+    },
     { path: '/', redirect: '/booking' },
   ],
 });
