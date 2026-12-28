@@ -43,16 +43,20 @@ const router = createRouter({
 
 router.beforeEach(async (to) => {
   const auth = useAuthStore();
+
   if (auth.token && !auth.user) {
     await auth.fetchMe();
   }
+
   if (to.meta.requiresAuth && !auth.isAuthenticated) {
     return { name: 'login' };
   }
+
   const allowedRoles = to.meta.roles as UserRole[] | undefined;
   if (allowedRoles && !auth.hasRole(allowedRoles)) {
     return { name: 'booking' };
   }
+
   return true;
 });
 
